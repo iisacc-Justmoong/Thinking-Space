@@ -1,5 +1,7 @@
 # Thinking Space
 
+[Windows 빌드 및 실행](docs/WindowsBuildAndRun.md)
+
 The current project is a Qt 6 Widgets application scaffold. It does not yet
 consume any workspace SDK package. SDK source projects live in `../../SDK`,
 and installed packages live under `$HOME/.local/SDK`; add a package dependency
