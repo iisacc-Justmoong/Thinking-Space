@@ -9,4 +9,7 @@
 .iisacc-temporary.lock
 
 .*.iisacc-preview
-resources/
+/resources/*
+!/resources/AppIcon.png
+!/resources/AppIcon-Vector.svg
+!/resources/AppIcon.icns

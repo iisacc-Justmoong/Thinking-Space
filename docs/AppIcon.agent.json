@@ -1,0 +1,188 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:9c15c27358a99a20f49b5f1d211f5a397dccdd5a99957ea331496c77bc81a643",
+  "project": {
+    "id": "urn:iisacc:project:Product%2FThinking%20Space",
+    "name": "Thinking Space",
+    "root": "Product/Thinking Space",
+    "kind": "application"
+  },
+  "source": {
+    "path": "docs/AppIcon.md",
+    "sha256": "b24b0d076070a147756ffd48385f35814294c43869e86a0966fa6b5c9c5e807c",
+    "bytes": 2936,
+    "line_count": 75,
+    "encoding": "utf-8",
+    "language": "en"
+  },
+  "document": {
+    "title": "macOS application icon review",
+    "role": "guide",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "id": "b000001",
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# macOS application icon review\n",
+      "level": 1,
+      "title": "macOS application icon review"
+    },
+    {
+      "id": "b000002",
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n"
+    },
+    {
+      "id": "b000003",
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 7,
+      "raw": "The icon review uses `resources/AppIcon-Vector.svg`, the vector traced from the\noriginal `resources/AppIcon.png`. The original and the Illustrator comparison\ndocument remain design references. A macOS `.icns` asset is generated from the\nvector into `resources/AppIcon.icns` and contains the standard icon sizes through\n1024 pixels.\n"
+    },
+    {
+      "id": "b000004",
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n"
+    },
+    {
+      "id": "b000005",
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 12,
+      "raw": "The Thinking Space bundle declares `AppIcon.icns` as its icon. During a local\nbuild the bundle links to the asset in `resources/`; the icon is not a separately\nmaintained file in the build tree. A distribution workflow must package the\nactual icon file rather than rely on the development link.\n"
+    },
+    {
+      "id": "b000006",
+      "kind": "blank",
+      "start_line": 13,
+      "end_line": 13,
+      "raw": "\n"
+    },
+    {
+      "id": "b000007",
+      "kind": "paragraph",
+      "start_line": 14,
+      "end_line": 18,
+      "raw": "`THINKING_SPACE_ICON_PREVIEW_ONLY=ON` builds a minimal iiGUI application host\nfor inspecting the icon in the macOS Dock. It has no product views or features;\nit does not replace the existing application source. Its preview bundle has a\ndistinct identifier and output name so it does not overwrite a product build.\nRun it only when an interactive icon review has been requested.\n"
+    },
+    {
+      "id": "b000008",
+      "kind": "blank",
+      "start_line": 19,
+      "end_line": 19,
+      "raw": "\n"
+    },
+    {
+      "id": "b000009",
+      "kind": "paragraph",
+      "start_line": 20,
+      "end_line": 21,
+      "raw": "The bundle and icon contracts are verified automatically without launching the\napplication. The visual result in the Dock is a separate, manual observation.\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
+      "start_line": 22,
+      "end_line": 22,
+      "raw": "\n"
+    },
+    {
+      "id": "b000011",
+      "kind": "heading",
+      "start_line": 23,
+      "end_line": 23,
+      "raw": "## Build and check the macOS review host\n",
+      "level": 2,
+      "title": "Build and check the macOS review host"
+    },
+    {
+      "id": "b000012",
+      "kind": "blank",
+      "start_line": 24,
+      "end_line": 24,
+      "raw": "\n"
+    },
+    {
+      "id": "b000013",
+      "kind": "paragraph",
+      "start_line": 25,
+      "end_line": 27,
+      "raw": "From the project root, prepare a local iiSDKBuilder manifest. The example uses\nthe workspace SDK checkout and installed iiGUI and Vulkan packages under the\ncurrent user's home directory:\n"
+    },
+    {
+      "id": "b000014",
+      "kind": "blank",
+      "start_line": 28,
+      "end_line": 28,
+      "raw": "\n"
+    },
+    {
+      "id": "b000015",
+      "kind": "fenced_code",
+      "start_line": 29,
+      "end_line": 70,
+      "raw": "```sh\nmkdir -p resources/.state\npython3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nproject = Path.cwd()\nmanifest = {\n    \"schema\": 1,\n    \"app\": {\n        \"name\": \"ThinkingSpaceIconReview\",\n        \"source\": str(project),\n        \"targets\": [\"Thinking_Space\"],\n        \"cache\": {\n            \"THINKING_SPACE_ICON_PREVIEW_ONLY\": \"ON\",\n            \"BUILD_TESTING\": \"ON\",\n            \"IISDKBUILDER_PACKAGE\": \"OFF\",\n        },\n    },\n    \"sdkRoot\": str((project / \"../../SDK\").resolve()),\n    \"kits\": [{\n        \"id\": \"macos-icon-review\",\n        \"platform\": \"macos\",\n        \"prefixes\": [\n            str(Path.home() / \".local/SDK/iiGUI\"),\n            str(Path.home() / \".local/SDK/Vulkan\"),\n        ],\n    }],\n    \"configuration\": \"Release\",\n    \"jobs\": 2,\n    \"parallelKits\": 1,\n    \"timeoutSeconds\": 1800,\n}\n(project / \"resources/.state/icon-preview-manifest.json\").write_text(\n    json.dumps(manifest, indent=2) + \"\\n\", encoding=\"utf-8\"\n)\nPY\n../../SDK/iiSDKBuilder/build/iisdk-builder build \\\n  --manifest resources/.state/icon-preview-manifest.json --platform host\nctest --test-dir build/iiSDKBuilder/kits/macos-icon-review/Release/app/isolated/build \\\n  --output-on-failure --no-tests=error\n```\n",
+      "language": "sh",
+      "code": "mkdir -p resources/.state\npython3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nproject = Path.cwd()\nmanifest = {\n    \"schema\": 1,\n    \"app\": {\n        \"name\": \"ThinkingSpaceIconReview\",\n        \"source\": str(project),\n        \"targets\": [\"Thinking_Space\"],\n        \"cache\": {\n            \"THINKING_SPACE_ICON_PREVIEW_ONLY\": \"ON\",\n            \"BUILD_TESTING\": \"ON\",\n            \"IISDKBUILDER_PACKAGE\": \"OFF\",\n        },\n    },\n    \"sdkRoot\": str((project / \"../../SDK\").resolve()),\n    \"kits\": [{\n        \"id\": \"macos-icon-review\",\n        \"platform\": \"macos\",\n        \"prefixes\": [\n            str(Path.home() / \".local/SDK/iiGUI\"),\n            str(Path.home() / \".local/SDK/Vulkan\"),\n        ],\n    }],\n    \"configuration\": \"Release\",\n    \"jobs\": 2,\n    \"parallelKits\": 1,\n    \"timeoutSeconds\": 1800,\n}\n(project / \"resources/.state/icon-preview-manifest.json\").write_text(\n    json.dumps(manifest, indent=2) + \"\\n\", encoding=\"utf-8\"\n)\nPY\n../../SDK/iiSDKBuilder/build/iisdk-builder build \\\n  --manifest resources/.state/icon-preview-manifest.json --platform host\nctest --test-dir build/iiSDKBuilder/kits/macos-icon-review/Release/app/isolated/build \\\n  --output-on-failure --no-tests=error\n",
+      "closed": true
+    },
+    {
+      "id": "b000016",
+      "kind": "blank",
+      "start_line": 71,
+      "end_line": 71,
+      "raw": "\n"
+    },
+    {
+      "id": "b000017",
+      "kind": "paragraph",
+      "start_line": 72,
+      "end_line": 75,
+      "raw": "The resulting development app is `build/Thinking_Space_IconPreview.app`. Its\nicon and linked runtime dependencies remain in their workspace locations, so\nthe app is for local review rather than redistribution. The existing Qt\nproduct bundle must be rebuilt separately to pick up its shared icon setting.\n"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "macOS application icon review",
+      "anchor": "macos-application-icon-review",
+      "start_line": 1
+    },
+    {
+      "block_id": "b000011",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Build and check the macOS review host",
+      "anchor": "build-and-check-the-macos-review-host",
+      "start_line": 23
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [],
+    "commands": [
+      {
+        "block_id": "b000015",
+        "language": "sh",
+        "code": "mkdir -p resources/.state\npython3 - <<'PY'\nimport json\nfrom pathlib import Path\n\nproject = Path.cwd()\nmanifest = {\n    \"schema\": 1,\n    \"app\": {\n        \"name\": \"ThinkingSpaceIconReview\",\n        \"source\": str(project),\n        \"targets\": [\"Thinking_Space\"],\n        \"cache\": {\n            \"THINKING_SPACE_ICON_PREVIEW_ONLY\": \"ON\",\n            \"BUILD_TESTING\": \"ON\",\n            \"IISDKBUILDER_PACKAGE\": \"OFF\",\n        },\n    },\n    \"sdkRoot\": str((project / \"../../SDK\").resolve()),\n    \"kits\": [{\n        \"id\": \"macos-icon-review\",\n        \"platform\": \"macos\",\n        \"prefixes\": [\n            str(Path.home() / \".local/SDK/iiGUI\"),\n            str(Path.home() / \".local/SDK/Vulkan\"),\n        ],\n    }],\n    \"configuration\": \"Release\",\n    \"jobs\": 2,\n    \"parallelKits\": 1,\n    \"timeoutSeconds\": 1800,\n}\n(project / \"resources/.state/icon-preview-manifest.json\").write_text(\n    json.dumps(manifest, indent=2) + \"\\n\", encoding=\"utf-8\"\n)\nPY\n../../SDK/iiSDKBuilder/build/iisdk-builder build \\\n  --manifest resources/.state/icon-preview-manifest.json --platform host\nctest --test-dir build/iiSDKBuilder/kits/macos-icon-review/Release/app/isolated/build \\\n  --output-on-failure --no-tests=error\n"
+      }
+    ],
+    "links": [],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "manual-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

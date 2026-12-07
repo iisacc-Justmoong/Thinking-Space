@@ -1,32 +1,19 @@
 # Thinking Space
 
-The current project is a Qt 6 Widgets application scaffold. It does not yet
-consume any workspace SDK package. SDK source projects live in `../../SDK`,
-and installed packages live under `$HOME/.local/SDK`; add a package dependency
-only when application code actually uses it.
-The executable links the Core, Gui, and Widgets modules found by CMake.
-It uses no Qt Quick API, so a fresh configuration does not require a
-previously cached or indirectly imported `Qt6::Quick` target.
-On macOS, CMake removes the redundant legacy AGL entry from Qt 6.8's
-OpenGL wrapper so SDKs without AGL can link the app. The Widgets executable keeps
-its normal AppKit and OpenGL dependencies.
+The existing application is a Qt 6 Widgets scaffold. Its normal build still
+requires Qt; the previously configured Qt path is not assumed to exist.
 
-Keep all generated CMake output in `build/`. The CLion Debug profile uses that
-same directory. Configure and validate from the project directory:
-
-```sh
-cmake --fresh -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug \
-  -DQt6_DIR="/Volumes/Storage/Qt/6.8.3/macos/lib/cmake/Qt6"
-cmake --build build
-ctest --test-dir build --output-on-failure --no-tests=error
-```
-
-No automated application tests are currently registered. The final command
-reports that absence as an error instead of claiming a passing test suite.
+On macOS, a separate minimal iiGUI host can be built to review the application
+icon without opening a product view. Both build configurations declare the same
+icon. See [macOS application icon review](docs/AppIcon.md) for the iiSDKBuilder
+configuration, automated checks and development-bundle resource layout. Keep
+generated build output under `build/` and source assets under `resources/`.
 
 ## Source layout
 
-Implementation files and their headers live together under `src/`. Existing feature and platform subdirectories retain their responsibilities. Build configuration, tests, documentation, resources, and maintenance scripts remain at the project root. Configure and build using the repository-local `build/` directory.
+The existing scaffold lives under `src/`; the icon-review host lives under
+`App/`. Build configuration, tests, documentation and resources remain at the
+project root.
 
 <!-- workspace-docs:readme:start -->
 ## Documentation entry points
