@@ -9,6 +9,9 @@ icon. See [macOS application icon review](docs/AppIcon.md) for the iiSDKBuilder
 configuration, automated checks and development-bundle resource layout. Keep
 generated build output under `build/` and source assets under `resources/`.
 
+The [historical Windows build and launch record](docs/WindowsBuildAndRun.md)
+describes the scaffold at commit `cea78ef` and its observed limitations.
+
 ## Source layout
 
 The existing scaffold lives under `src/`; the icon-review host lives under
@@ -23,3 +26,10 @@ project root.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-13 21:31 KST · Windows 빌드 이력 링크 병합
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-13T21:31:43+09:00 | 보존된 Windows 검증 이력의 범위를 명시한다.

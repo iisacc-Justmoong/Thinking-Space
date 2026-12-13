@@ -13,15 +13,15 @@
     {
       "document_id": "urn:iisacc:document:922d8db032009f4387076de1baa51614866cffbd4ee1ffad3c3675bd3ac4774c",
       "source": "AGENT.md",
-      "agent_json": "docs/Entrypoints/AGENT.agent.json",
-      "source_sha256": "042701272e31743996a008c14011641205fc73b64a50e6803fc7a004866c479e",
+      "agent_json": "docs/entrypoints/AGENT.agent.json",
+      "source_sha256": "86a30c681643434122cbca24bc4b16c0cd61bfdc6804fd09ff1a057d73f82fad",
       "role": "instructions"
     },
     {
       "document_id": "urn:iisacc:document:a5d1031a36dfbeff84134a17265b93c603874587a14242d2fdc7c653ea7a7718",
       "source": "README.md",
-      "agent_json": "docs/Entrypoints/README.agent.json",
-      "source_sha256": "b894ba61cbc933c1ff5ef97bf1ee755ec51ece7fc9899fed274b866ee2478b1a",
+      "agent_json": "docs/entrypoints/README.agent.json",
+      "source_sha256": "32b2a826c9e78d731f184e9eb5e47adfb0f571633b359489775f7840397bf08f",
       "role": "overview"
     },
     {
@@ -35,7 +35,7 @@
       "document_id": "urn:iisacc:document:62b5ff61b7044e9d038350e3a76f42afeb713e6017e0af5e4d9515c97933d796",
       "source": "docs/README.md",
       "agent_json": "docs/README.agent.json",
-      "source_sha256": "3d3506eff421dd5e12712701c77f45b7488cee8a5f864f4365f98204e13391eb",
+      "source_sha256": "34ae7cce57ba111227de018954e534511d5bd2196d64f78b8c659e012c9a32bd",
       "role": "overview"
     },
     {
@@ -43,6 +43,13 @@
       "source": "docs/SingleAppBuild.md",
       "agent_json": "docs/SingleAppBuild.agent.json",
       "source_sha256": "2e5279bea2996a59b34c52a7b406f1a8fbf1469cbb0f96bfe08ebc653217d925",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:35b4491ba173fe56e4c73d7bf47a6b6ea8f9b60020846551b50cb086f514f48b",
+      "source": "docs/WindowsBuildAndRun.md",
+      "agent_json": "docs/WindowsBuildAndRun.agent.json",
+      "source_sha256": "84aff4ad16165937aae0d099a3296d6b9fe187974735502d8d5f75c08f3cdc80",
       "role": "guide"
     },
     {
@@ -61,7 +68,7 @@
     "source_authority": "markdown"
   },
   "provenance": {
-    "generator": "manual-projection",
+    "generator": "workspace-docs",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
